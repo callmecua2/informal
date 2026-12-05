@@ -1,0 +1,154 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+//enum
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+
+enum UserStatus {
+  ACTIVE
+  PENDING
+  INACTIVE
+}
+
+
+enum workType {
+  New
+  Urgent
+  PartTime
+  Freelance
+}
+
+enum ApplicationStatus {
+  APPLIED
+  VIEWED
+  ACCEPTED
+  REJECTED
+  COMPLETED
+}
+
+
+//table
+
+model User { 
+  id String @id @default(uuid(7))
+  email String  @unique
+  phone String ? @unique
+  firstName  String
+  lastName String?
+
+  profilePic String?
+  otp Int?
+
+  //location
+
+  address String ?
+  city String ?
+  province String ?
+  latitude Float ?
+  longitude Float ?
+
+  //status
+  status UserStatus @default(PENDING)
+  role UserRole @default(USER)
+
+
+  //skills
+  skills String[] @default([])
+
+  //security
+  passwordChangedAt DateTime ?
+  lastLogin DateTime ?
+  failedLoginAttempts Int ? @default(0)
+
+  //OTP
+  otpHash String ?
+  requestedOTP DateTime ?
+  otpExpiresAt DateTime ?
+
+  //timestamp
+  createdAt DateTime @default(now())
+  updatedAt DateTime ?
+
+  //relation
+  jobPost JobPost[]
+  jobApplied Application[]
+  notification Notification[]
+
+  //OTP Password and verification
+  newOTP String 
+
+} 
+
+
+model JobPost {
+  id String @id @default(uuid(7))
+  title String
+  description String
+  salary Int?
+  location String?
+  workType workType @default(New)
+  requirements String?
+  createdBy User @relation(fields: [userId], references: [id])
+  userId String
+
+
+  //timestamp
+  createdAt DateTime @default(now())
+  updatedAt DateTime ?
+
+  application Application[]
+  notification Notification[]
+}
+
+model Application {
+  id String @id @default(uuid(7))
+
+  postId String
+  jobPost JobPost @relation(fields: [postId], references: [id])
+
+  userId String
+  userApplied User @relation(fields: [userId], references: [id])
+
+  status ApplicationStatus @default(APPLIED)
+  createdAt DateTime @default(now())
+
+  notification Notification[]
+
+
+  @@unique([postId, userId])
+  @@index([userId, postId, status])
+}
+
+
+model Notification {
+  id String @id @default(uuid())
+
+  message String
+  createdAt DateTime @default(now())
+
+  userId String
+  userNotification User @relation(fields: [userId], references: [id])
+
+  postId String
+  jobPost JobPost @relation(fields: [postId], references: [id])
+
+  applicationId String
+  jobApplication Application @relation(fields: [applicationId], references: [id])
+}
