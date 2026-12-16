@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import prisma from "../../../lib/prisma";
 import jwt from 'jsonwebtoken'
 import type { CookieOptions } from "express";
+import { secretKey } from "../../..";
 
 interface OTP {
   otp: string | number;
@@ -12,10 +13,7 @@ interface signUpPayload {
     purpose : string
 }
 
-const secretKey = "a83cc788169571fd800a582544847474c10a83a5790222c809905bdac0f35939"
-
-
-export const verify = async (req: Request<{}, {}, OTP>, res: Response) => {
+export const verifyUser = async (req: Request<{}, {}, OTP>, res: Response) => {
   try {
     const { otp } = req.body;
 

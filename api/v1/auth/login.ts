@@ -3,9 +3,9 @@ import prisma from "../../../lib/prisma";
 import crypto from 'crypto'
 import jwt from 'jsonwebtoken'
 import { secureCookieOptions } from "./create";
-import { secretKey } from "./create";
+import { secretKey } from "../../..";
 
-export const login = async (req: Request, res : Response) => {
+export const loginUser = async (req: Request, res : Response) => {
     try {
 
         const {email} = req.body;

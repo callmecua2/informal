@@ -1,9 +1,10 @@
 import { Request, Response } from "express";
 import prisma from "../../../lib/prisma";
 import jwt from "jsonwebtoken";
-import { secretKey, secureCookieOptions } from "./create";
+import { secureCookieOptions } from "./create";
 import { UserLogin } from "../../../types/authcookies";
 import { generateLoginToken } from "../../../lib/token";
+import { secretKey } from "../../..";
 
 interface loginPendingCookie {
   email: string;
