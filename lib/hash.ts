@@ -1,6 +1,6 @@
-export async function generateHash(password: string) {
+export async function generateHash(input: string) {
     // use bcrypt
-    const bcryptHash = await Bun.password.hash(password, {
+    const bcryptHash = await Bun.password.hash(input, {
         algorithm: "bcrypt",
         cost: 4,
     });
@@ -9,6 +9,6 @@ export async function generateHash(password: string) {
 
 }
 
-export async function verifyHash(password : string, hashedPassword : string) {
-    return await Bun.password.verify(password, hashedPassword)
+export async function verifyHash(input : string, storedHash : string) {
+    return await Bun.password.verify(input, storedHash)
 }

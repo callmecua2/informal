@@ -13,6 +13,7 @@ if (!SECRET_KEY) {
 }
 
 export const secretKey : string = SECRET_KEY
+export const emptyKey = "Secret Key is not found";
 
 app.use(express.json())
 app.use(cookieParser())

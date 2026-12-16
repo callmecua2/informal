@@ -3,6 +3,7 @@ import prisma from "../../../lib/prisma";
 import jwt from 'jsonwebtoken'
 import type { CookieOptions } from "express";
 import { secretKey } from "../../..";
+import { verifyHash } from "../../../lib/hash";
 
 interface OTP {
   otp: string | number;
@@ -58,7 +59,7 @@ export const verifyUser = async (req: Request<{}, {}, OTP>, res: Response) => {
       });
     }
 
-    const isMatched = await Bun.password.verify(otpToString, findUser.newOTP);
+    const isMatched = await verifyHash(otpToString, findUser.newOTP)
 
     if (!isMatched) {
       return res.status(400).json({

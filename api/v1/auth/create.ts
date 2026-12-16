@@ -32,14 +32,15 @@ export const createNewUser = async (
       return res.status(400).json({ message: "User already exists" });
     }
 
-    const newOTP = crypto.randomInt(100000, 999999);
+    const newOTP = crypto.randomInt(100000, 1000000);
     const otpToString = String(newOTP);
-    const hashedOTP = await Bun.password.hash(otpToString, {
-      algorithm: "bcrypt",
-      cost: 10,
-    });
+    // const hashedOTP = await Bun.password.hash(otpToString, {
+    //   algorithm: "bcrypt",
+    //   cost: 10,
+    // });
 
     const hashedPassword = await generateHash(password);
+    const hashedOTP = await generateHash(otpToString)
 
     const createNewUser = await prisma.user.create({
       data: {

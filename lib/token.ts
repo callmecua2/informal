@@ -1,11 +1,8 @@
-import dotenv from "dotenv";
-dotenv.config();
+import { secretKey } from "..";
+import { emptyKey } from "..";
 
 import jwt from "jsonwebtoken";
 import { UserLogin } from "../types/authcookies";
-
-export const secretKey = process.env.SECRET_KEY;
-const emptyKey = "Secret Key is not found";
 
 export function generateLoginToken(payload: UserLogin) {
   if (!secretKey) {
