@@ -1,6 +1,5 @@
 import { secretKey } from "..";
 import { emptyKey } from "..";
-
 import jwt from "jsonwebtoken";
 import { UserLogin } from "../types/authcookies";
 

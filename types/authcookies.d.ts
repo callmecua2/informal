@@ -5,7 +5,6 @@ export interface UserLogin extends JwtPayload {
     id : string;
     firstName : string;
     status : string;
-    address : string;
 }
 
 interface userPending {

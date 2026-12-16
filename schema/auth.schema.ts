@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+//signup payload schema
+
 export const registerSchema = z.object({
   email: z
     .email("Format email tidak valid")
@@ -29,3 +31,21 @@ export const registerRequestSchema = z.object({
 });
 
 export type RegisterPayload = z.infer<typeof registerSchema>;
+
+
+//login payload schema
+
+export const loginSchema = z.object({
+  body: z.object({
+    email: z
+      .string("Email wajib diisi dan harus berupa string")
+      .trim()
+      .toLowerCase()
+      .pipe(z.email("Format email tidak valid")),
+    password: z
+      .string("Password wajib diisi dan harus berupa string")
+      .min(8, "Password minimal 8 karakter"),
+  }),
+});
+
+export type LoginInput = z.infer<typeof loginSchema>["body"];
