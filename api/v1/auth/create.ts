@@ -34,11 +34,6 @@ export const createNewUser = async (
 
     const newOTP = crypto.randomInt(100000, 1000000);
     const otpToString = String(newOTP);
-    // const hashedOTP = await Bun.password.hash(otpToString, {
-    //   algorithm: "bcrypt",
-    //   cost: 10,
-    // });
-
     const hashedPassword = await generateHash(password);
     const hashedOTP = await generateHash(otpToString)
 
@@ -65,6 +60,7 @@ export const createNewUser = async (
       user: createNewUser.firstName,
       otp : otpToString
     });
+    
   } catch (error) {
     console.error(error);
     return res.status(500).json({

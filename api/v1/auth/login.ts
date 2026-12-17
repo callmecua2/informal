@@ -1,8 +1,6 @@
 import { Request, Response } from "express";
 import prisma from "../../../lib/prisma";
-import jwt from "jsonwebtoken";
 import { secureCookieOptions } from "./create";
-import { secretKey } from "../../..";
 import { verifyHash } from "../../../lib/hash";
 import { LoginInput } from "../../../schema/auth.schema";
 import { generateLoginToken } from "../../../lib/token";
@@ -23,6 +21,12 @@ export const loginUser = async (req: Request<{}, {}, LoginInput>, res: Response)
         message: "User does not exist",
       });
     }
+
+    if (checkUser.status !== "ACTIVE") {
+        return res.status(403).json({
+            message : "User belum terverifikasi. Silahkan verifikasi ulang"
+        })
+    }
  
     const verifyPassword = await verifyHash(password, checkUser.password);
 
@@ -38,7 +42,7 @@ export const loginUser = async (req: Request<{}, {}, LoginInput>, res: Response)
         status : checkUser.status,
     }
 
-    const token = await generateLoginToken(loginPayload)
+    const token = generateLoginToken(loginPayload)
 
     res.cookie("loginCookies", token, secureCookieOptions);
 
@@ -46,7 +50,7 @@ export const loginUser = async (req: Request<{}, {}, LoginInput>, res: Response)
       message: "Login Success",
     });
 
-    
+
   } catch (error) {
     console.error(error);
     return res.status(500).json({
