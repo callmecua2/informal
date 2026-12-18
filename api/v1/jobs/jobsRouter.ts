@@ -1,6 +1,8 @@
-import express from 'express'
+import { expressRouter } from '../../..'
 import { createJobs } from './create'
 
-const router = express.Router()
 
-router.post('/create', createJobs)
+expressRouter.post('/create', createJobs)
+
+
+export default expressRouter

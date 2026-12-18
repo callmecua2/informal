@@ -14,6 +14,7 @@ if (!SECRET_KEY) {
 
 export const secretKey : string = SECRET_KEY
 export const emptyKey = "Secret Key is not found";
+export const expressRouter = express.Router()
 
 app.use(express.json())
 app.use(cookieParser())
