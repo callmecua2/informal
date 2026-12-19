@@ -1,4 +1,4 @@
-import { expressRouter } from '../../..'
+import { expressRouter } from '../../../router'
 import { createNewUser } from './create'
 import { loginUser } from './login'
 import { verifyUser } from './verify'

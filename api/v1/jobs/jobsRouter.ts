@@ -1,4 +1,4 @@
-import { expressRouter } from '../../..'
+import expressRouter from '../auth/authRouter'
 import { createJobs } from './create'
 
 

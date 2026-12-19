@@ -21,7 +21,6 @@ export const verifyUser = async (req: Request<{}, {}, OTP>, res: Response) => {
     if (otp === undefined || otp === null) {
       return res.status(400).json({ message: "Missing required field" });
     }
-
     if (!otp) {
       return res.status(400).json({
         message: "Missing required field",
